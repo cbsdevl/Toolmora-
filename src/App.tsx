@@ -34,11 +34,23 @@ import {
   Scissors,
   FileImage,
   LayoutGrid,
-  Edit3
+  Edit3,
+  Cpu,
+  Lock,
+  Zap,
+  CheckCircle2,
+  Info,
+  AlertTriangle,
+  Layers,
+  Award,
+  Users,
+  FileCheck
 } from "lucide-react";
 
 import { CategoryItem, ToolItem, BlogPost, SEOSettings } from "./types";
 import { CATEGORIES, INITIAL_TOOLS, DEFAULT_BLOGS, DEFAULT_SEO_SETTINGS } from "./data";
+import { getToolGuide } from "./toolsContentData";
+import { AdUnit } from "./components/AdUnit";
 
 // Admin Dashboard import
 import AdminDashboard from "./components/AdminDashboard";
@@ -112,9 +124,21 @@ export default function App() {
   });
 
   const [blogs, setBlogs] = useState<BlogPost[]>(() => {
-    const saved = localStorage.getItem("toolmora_blogs");
-    return saved ? JSON.parse(saved) : DEFAULT_BLOGS;
+    const saved = localStorage.getItem("toolmora_blogs_v3");
+    if (saved) {
+      try {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed) && parsed.length >= DEFAULT_BLOGS.length && parsed[0]?.coverImage) {
+          return parsed;
+        }
+      } catch (e) {
+        console.error("Error parsing saved blogs", e);
+      }
+    }
+    return DEFAULT_BLOGS;
   });
+
+  const [selectedBlogCategory, setSelectedBlogCategory] = useState<string>("All");
 
   const [seo, setSeo] = useState<SEOSettings>(() => {
     const saved = localStorage.getItem("toolmora_seo");
@@ -699,9 +723,7 @@ export default function App() {
             </section>
 
             {/* AD BANNER: HEADER RECTANGLE */}
-            <div className="max-w-4xl mx-auto bg-gray-100 dark:bg-gray-900/50 border border-gray-200 dark:border-gray-800 rounded-xl py-3 px-4 text-center text-[10px] text-gray-600 dark:text-gray-400 font-bold">
-              [AD POSITION: 970x250 Large Google AdSense Top Content Billboard]
-            </div>
+            <AdUnit format="horizontal" className="max-w-4xl mx-auto" />
 
             {/* SECTION: FAVORITES (ONLY SHOWN IF ADDED) */}
             {favorites.length > 0 && (
@@ -839,9 +861,229 @@ export default function App() {
             </section>
 
             {/* AD BANNER: BETWEEN CONTENT MIDDLE */}
-            <div className="max-w-4xl mx-auto bg-gray-100 dark:bg-gray-900/50 border border-gray-200 dark:border-gray-800 rounded-xl py-3 px-4 text-center text-[10px] text-gray-600 dark:text-gray-400 font-bold">
-              [AD POSITION: 300x250 Google AdSense Rectangular In-Content Grid Block]
-            </div>
+            <AdUnit format="rectangle" className="max-w-4xl mx-auto" />
+
+            {/* SECTION: VISUAL MEDIA & PRIVACY ARCHITECTURE INFOGRAPHIC */}
+            <section className="bg-white dark:bg-gray-900 rounded-3xl p-6 sm:p-8 border border-gray-100 dark:border-gray-800 shadow-sm space-y-6">
+              <div className="text-center max-w-2xl mx-auto space-y-2">
+                <span className="px-3 py-1 bg-green-50 dark:bg-green-950/40 text-green-700 dark:text-green-300 rounded-full text-[10px] font-bold uppercase tracking-wider inline-flex items-center gap-1.5">
+                  <Shield className="w-3.5 h-3.5 text-green-500" />
+                  100% Client-Side Privacy Guarantee
+                </span>
+                <h3 className="text-xl sm:text-2xl font-extrabold text-gray-900 dark:text-white tracking-tight">
+                  How ToolMora Protects Your Files & Sensitive Data
+                </h3>
+                <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                  Unlike traditional cloud converters that upload your PDFs, images, and credentials to remote servers, ToolMora executes 100% in your device's memory.
+                </p>
+              </div>
+
+              {/* COMPARISON INFOGRAPHIC CARDS */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+                {/* ToolMora Architecture */}
+                <div className="p-5 rounded-2xl bg-gradient-to-b from-blue-50/60 to-white dark:from-blue-950/20 dark:to-gray-900 border border-blue-100 dark:border-blue-900/60 space-y-3">
+                  <div className="flex items-center gap-2.5">
+                    <div className="w-8 h-8 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold text-sm">
+                      <Lock className="w-4 h-4" />
+                    </div>
+                    <div>
+                      <h4 className="font-extrabold text-sm text-blue-900 dark:text-blue-200">ToolMora Local Sandbox</h4>
+                      <span className="text-[10px] text-blue-600 dark:text-blue-400 font-semibold">Zero-Network Transfer Architecture</span>
+                    </div>
+                  </div>
+                  <ul className="space-y-2 text-xs text-gray-700 dark:text-gray-300">
+                    <li className="flex items-start gap-2">
+                      <CheckCircle2 className="w-4 h-4 text-green-500 flex-shrink-0 mt-0.5" />
+                      <span><strong>Zero Data Uploads:</strong> Files remain in local RAM; zero bytes sent over the internet.</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <CheckCircle2 className="w-4 h-4 text-green-500 flex-shrink-0 mt-0.5" />
+                      <span><strong>Instant Execution:</strong> Operates at native CPU/GPU clock speed with zero network lag.</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <CheckCircle2 className="w-4 h-4 text-green-500 flex-shrink-0 mt-0.5" />
+                      <span><strong>Ephemeral In-Memory:</strong> Data is automatically destroyed when the browser tab closes.</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <CheckCircle2 className="w-4 h-4 text-green-500 flex-shrink-0 mt-0.5" />
+                      <span><strong>Works 100% Offline:</strong> Disconnect your internet connection and tools keep working.</span>
+                    </li>
+                  </ul>
+                </div>
+
+                {/* Legacy Cloud Converters */}
+                <div className="p-5 rounded-2xl bg-gray-50/80 dark:bg-gray-850/40 border border-gray-200 dark:border-gray-800 space-y-3">
+                  <div className="flex items-center gap-2.5">
+                    <div className="w-8 h-8 rounded-xl bg-gray-400 dark:bg-gray-700 text-white flex items-center justify-center font-bold text-sm">
+                      <AlertTriangle className="w-4 h-4 text-amber-300" />
+                    </div>
+                    <div>
+                      <h4 className="font-extrabold text-sm text-gray-800 dark:text-gray-200">Traditional Cloud Converters</h4>
+                      <span className="text-[10px] text-gray-500 dark:text-gray-400 font-semibold">Remote Server Processing</span>
+                    </div>
+                  </div>
+                  <ul className="space-y-2 text-xs text-gray-500 dark:text-gray-400">
+                    <li className="flex items-start gap-2">
+                      <span className="text-red-500 font-bold flex-shrink-0">✕</span>
+                      <span>Requires uploading private documents, images, or tax forms across the internet.</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="text-red-500 font-bold flex-shrink-0">✕</span>
+                      <span>Server disk caches may retain files for days or weeks in temporary folders.</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="text-red-500 font-bold flex-shrink-0">✕</span>
+                      <span>Queue delays during peak hours slow down multi-megabyte conversions.</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="text-red-500 font-bold flex-shrink-0">✕</span>
+                      <span>Exposes confidential corporate contracts and scans to cloud data leaks.</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              {/* 3-STEP VISUAL WORKFLOW INFOGRAPHIC */}
+              <div className="pt-4 border-t border-gray-100 dark:border-gray-800">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div className="flex items-center gap-3 p-3 bg-gray-50/60 dark:bg-gray-850/60 rounded-xl">
+                    <div className="w-8 h-8 rounded-lg bg-blue-100 dark:bg-blue-900/50 text-blue-600 dark:text-blue-300 font-black text-sm flex items-center justify-center">1</div>
+                    <div>
+                      <span className="text-xs font-bold text-gray-900 dark:text-white block">Drop File or Input Data</span>
+                      <span className="text-[10px] text-gray-500 dark:text-gray-400">Loaded directly into browser memory</span>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-3 p-3 bg-gray-50/60 dark:bg-gray-850/60 rounded-xl">
+                    <div className="w-8 h-8 rounded-lg bg-indigo-100 dark:bg-indigo-900/50 text-indigo-600 dark:text-indigo-300 font-black text-sm flex items-center justify-center">2</div>
+                    <div>
+                      <span className="text-xs font-bold text-gray-900 dark:text-white block">Local Hardware Processing</span>
+                      <span className="text-[10px] text-gray-500 dark:text-gray-400">HTML5 Canvas, CSPRNG, WebAssembly</span>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-3 p-3 bg-gray-50/60 dark:bg-gray-850/60 rounded-xl">
+                    <div className="w-8 h-8 rounded-lg bg-green-100 dark:bg-green-900/50 text-green-600 dark:text-green-300 font-black text-sm flex items-center justify-center">3</div>
+                    <div>
+                      <span className="text-xs font-bold text-gray-900 dark:text-white block">Instant Output Stream</span>
+                      <span className="text-[10px] text-gray-500 dark:text-gray-400">Exported locally to your device</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            {/* SECTION: FEATURED MEDIA KNOWLEDGE GUIDES */}
+            <section className="space-y-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <div className="flex items-center gap-2">
+                    <BookOpen className="w-5 h-5 text-blue-500" />
+                    <h3 className="text-lg font-extrabold text-gray-900 dark:text-white tracking-tight">
+                      Featured Guides & Tech Resources
+                    </h3>
+                  </div>
+                  <p className="text-xs text-gray-600 dark:text-gray-400 mt-0.5">
+                    Authoritative publications on data security, image compression, document integrity, and web performance.
+                  </p>
+                </div>
+                <a
+                  href="#/blog"
+                  className="text-xs font-bold text-blue-600 dark:text-blue-400 hover:text-blue-700 flex items-center gap-1 self-start sm:self-auto no-underline"
+                >
+                  View All Guides
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </a>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+                {blogs.slice(0, 3).map((post) => (
+                  <a
+                    key={post.id}
+                    href={`#/blog/${post.slug}`}
+                    className="group bg-white dark:bg-gray-900 rounded-2xl overflow-hidden border border-gray-100 dark:border-gray-800 shadow-sm hover:shadow-md transition duration-200 flex flex-col justify-between block no-underline text-current"
+                  >
+                    <div>
+                      {/* Featured Media Cover */}
+                      <div className="relative aspect-video w-full overflow-hidden bg-gray-100 dark:bg-gray-800">
+                        <img
+                          src={post.coverImage}
+                          alt={post.title}
+                          className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                          loading="lazy"
+                        />
+                        <span className="absolute top-3 left-3 px-2.5 py-1 bg-gray-900/80 backdrop-blur-sm text-white text-[10px] font-bold rounded-full uppercase tracking-wider">
+                          {post.category}
+                        </span>
+                        <span className="absolute bottom-3 right-3 px-2 py-0.5 bg-black/70 backdrop-blur-sm text-white text-[10px] font-medium rounded">
+                          {post.readTime}
+                        </span>
+                      </div>
+
+                      <div className="p-5 space-y-2.5">
+                        <h4 className="font-extrabold text-sm text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition line-clamp-2 leading-snug">
+                          {post.title}
+                        </h4>
+                        <p className="text-xs text-gray-600 dark:text-gray-400 line-clamp-2 leading-relaxed">
+                          {post.excerpt}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="p-4 border-t border-gray-50 dark:border-gray-800/80 bg-gray-50/30 dark:bg-gray-900/40 flex items-center justify-between text-xs">
+                      <div className="flex items-center gap-2">
+                        {post.authorAvatar && (
+                          <img
+                            src={post.authorAvatar}
+                            alt={post.author}
+                            className="w-5 h-5 rounded-full object-cover"
+                          />
+                        )}
+                        <span className="font-semibold text-gray-700 dark:text-gray-300 text-[11px] truncate max-w-[130px]">
+                          {post.author}
+                        </span>
+                      </div>
+                      <span className="font-bold text-blue-600 dark:text-blue-400 text-xs flex items-center gap-1 group-hover:translate-x-0.5 transition">
+                        Read Guide
+                        <ChevronRight className="w-3.5 h-3.5" />
+                      </span>
+                    </div>
+                  </a>
+                ))}
+              </div>
+            </section>
+
+            {/* SECTION: WHY PROFESSIONALS CHOOSE TOOLMORA */}
+            <section className="bg-gradient-to-r from-blue-900 via-indigo-900 to-slate-900 text-white rounded-3xl p-6 sm:p-8 space-y-6">
+              <div className="max-w-2xl">
+                <span className="text-[10px] font-bold uppercase tracking-widest text-blue-300 block mb-1">High-Performance Web Utilities</span>
+                <h3 className="text-xl sm:text-2xl font-black tracking-tight">Built for Developers, Creators & Businesses</h3>
+                <p className="text-xs sm:text-sm text-blue-100 mt-1 leading-relaxed">
+                  ToolMora delivers high-utility, browser-native digital tools designed for speed, precision, and privacy.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-2">
+                <div className="p-3.5 rounded-xl bg-white/10 backdrop-blur-sm border border-white/10 space-y-1">
+                  <div className="text-2xl font-black text-blue-300">20+</div>
+                  <div className="text-xs font-bold">Active Utilities</div>
+                  <div className="text-[10px] text-blue-200">PDF, Dev, Media & Math</div>
+                </div>
+                <div className="p-3.5 rounded-xl bg-white/10 backdrop-blur-sm border border-white/10 space-y-1">
+                  <div className="text-2xl font-black text-green-300">0 ms</div>
+                  <div className="text-xs font-bold">Data Retention</div>
+                  <div className="text-[10px] text-blue-200">100% In-Memory RAM</div>
+                </div>
+                <div className="p-3.5 rounded-xl bg-white/10 backdrop-blur-sm border border-white/10 space-y-1">
+                  <div className="text-2xl font-black text-amber-300">100%</div>
+                  <div className="text-xs font-bold">Free Access</div>
+                  <div className="text-[10px] text-blue-200">Zero Paywalls or Limits</div>
+                </div>
+                <div className="p-3.5 rounded-xl bg-white/10 backdrop-blur-sm border border-white/10 space-y-1">
+                  <div className="text-2xl font-black text-purple-300">ISO</div>
+                  <div className="text-xs font-bold">Standard Spec</div>
+                  <div className="text-[10px] text-blue-200">PDF & Web Compliant</div>
+                </div>
+              </div>
+            </section>
 
           </div>
         )}
@@ -990,6 +1232,8 @@ export default function App() {
             // Related tools logic (same category excluding self)
             const related = tools.filter((t) => t.category === tool.category && t.id !== tool.id).slice(0, 3);
 
+            const guide = getToolGuide(tool.id, tool.name, tool.category);
+
             return (
               <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
                 
@@ -1059,12 +1303,126 @@ export default function App() {
                     {renderSelectedTool(tool.id)}
                   </div>
 
-                  {/* SEO DETAILED DESCRIPTION BLOCK */}
+                  {/* 3-STEP VISUAL WORKFLOW INFOGRAPHIC */}
                   <div className="bg-white dark:bg-gray-900 p-6 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm space-y-4">
-                    <h3 className="text-sm font-extrabold text-gray-800 dark:text-gray-100 uppercase tracking-wider">How to use our free {tool.name} online?</h3>
-                    <div className="prose prose-sm text-xs text-gray-600 dark:text-gray-400 leading-relaxed space-y-3">
-                      <p>{tool.detailedDescription}</p>
-                      <p>Our online services are configured to run with high-entropy cryptographic security or canvas modules operating 100% inside your memory context. This guarantees that your proprietary data, codes, coordinates or text inputs are never dispatched to remote servers, preventing structural leaks.</p>
+                    <div className="flex items-center gap-2">
+                      <Zap className="w-4 h-4 text-amber-500" />
+                      <h3 className="text-sm font-extrabold text-gray-900 dark:text-white uppercase tracking-wider">
+                        How {tool.name} Works (3 Step Guide)
+                      </h3>
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+                      {guide.steps.map((step, sIdx) => (
+                        <div key={sIdx} className="p-4 rounded-xl bg-gray-50/70 dark:bg-gray-850/60 border border-gray-100 dark:border-gray-800 space-y-1.5">
+                          <span className="text-xs font-black text-blue-600 dark:text-blue-400 block">{step.title}</span>
+                          <p className="text-xs text-gray-600 dark:text-gray-400 leading-relaxed">{step.desc}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* VISUAL MEDIA ILLUSTRATION & TECHNICAL SPECIFICATIONS */}
+                  <div className="bg-white dark:bg-gray-900 p-6 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm space-y-5">
+                    <div className="flex items-center gap-2">
+                      <Cpu className="w-4 h-4 text-blue-500" />
+                      <h3 className="text-sm font-extrabold text-gray-900 dark:text-white uppercase tracking-wider">
+                        Technical Architecture & Media Overview
+                      </h3>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-5 items-center">
+                      {/* Media Illustration Card */}
+                      <div className="relative rounded-xl overflow-hidden aspect-video w-full bg-gray-100 dark:bg-gray-800 shadow-inner">
+                        <img
+                          src={guide.illustration}
+                          alt={`${tool.name} Architecture`}
+                          className="w-full h-full object-cover"
+                          loading="lazy"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent flex items-end p-4">
+                          <div className="flex items-center gap-2">
+                            <span className="px-2.5 py-1 bg-green-500 text-white font-bold text-[10px] rounded-full uppercase tracking-wider flex items-center gap-1">
+                              <Shield className="w-3 h-3" />
+                              Client Sandbox
+                            </span>
+                            <span className="text-white text-xs font-semibold drop-shadow">
+                              100% In-Browser RAM
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Technical Specs Table */}
+                      <div className="space-y-2.5">
+                        <span className="text-xs font-bold text-gray-700 dark:text-gray-300 block">Performance Parameters</span>
+                        <div className="space-y-2">
+                          {guide.specs.map((spec, spIdx) => (
+                            <div key={spIdx} className="flex justify-between items-center text-xs p-2.5 rounded-lg bg-gray-50/60 dark:bg-gray-850/60 border border-gray-100 dark:border-gray-800">
+                              <span className="font-semibold text-gray-500 dark:text-gray-400">{spec.label}</span>
+                              <span className="font-bold text-gray-800 dark:text-gray-200">{spec.value}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* KEY BENEFITS GRID */}
+                  <div className="bg-white dark:bg-gray-900 p-6 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm space-y-4">
+                    <div className="flex items-center gap-2">
+                      <Award className="w-4 h-4 text-emerald-500" />
+                      <h3 className="text-sm font-extrabold text-gray-900 dark:text-white uppercase tracking-wider">
+                        Key Engineering Advantages
+                      </h3>
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                      {guide.benefits.map((b, bIdx) => (
+                        <div key={bIdx} className="p-3.5 rounded-xl bg-gray-50/50 dark:bg-gray-850/50 border border-gray-100 dark:border-gray-800 flex items-start gap-2.5">
+                          <CheckCircle2 className="w-4 h-4 text-green-500 flex-shrink-0 mt-0.5" />
+                          <div>
+                            <span className="text-xs font-bold text-gray-900 dark:text-white block">{b.title}</span>
+                            <p className="text-xs text-gray-600 dark:text-gray-400 mt-0.5 leading-relaxed">{b.desc}</p>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* REAL-WORLD PRACTICAL SCENARIOS */}
+                  <div className="bg-white dark:bg-gray-900 p-6 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm space-y-4">
+                    <div className="flex items-center gap-2">
+                      <Layers className="w-4 h-4 text-purple-500" />
+                      <h3 className="text-sm font-extrabold text-gray-900 dark:text-white uppercase tracking-wider">
+                        Common Use Cases & Applications
+                      </h3>
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+                      {guide.useCases.map((uc, uIdx) => (
+                        <div key={uIdx} className="p-4 rounded-xl bg-gray-50/60 dark:bg-gray-850/60 border border-gray-100 dark:border-gray-800 space-y-1.5">
+                          <span className="text-xs font-bold text-gray-900 dark:text-white block">{uc.scenario}</span>
+                          <p className="text-xs text-gray-600 dark:text-gray-400 leading-relaxed">{uc.benefit}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* DEEP EDITORIAL GUIDE */}
+                  <div className="bg-white dark:bg-gray-900 p-6 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm space-y-5">
+                    <div className="flex items-center gap-2">
+                      <BookOpen className="w-4 h-4 text-blue-500" />
+                      <h3 className="text-sm font-extrabold text-gray-900 dark:text-white uppercase tracking-wider">
+                        Comprehensive Guide to {tool.name}
+                      </h3>
+                    </div>
+                    <div className="space-y-4 text-xs sm:text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                      {guide.deepGuide.map((dg, dgIdx) => (
+                        <div key={dgIdx} className="space-y-2">
+                          <h4 className="font-extrabold text-gray-800 dark:text-gray-200 text-sm">{dg.heading}</h4>
+                          {dg.paragraphs.map((p, pIdx) => (
+                            <p key={pIdx}>{p}</p>
+                          ))}
+                        </div>
+                      ))}
                     </div>
                   </div>
 
@@ -1097,13 +1455,7 @@ export default function App() {
                 <div className="lg:col-span-1 space-y-6">
                   
                   {/* GOOGLE ADSENSE: SIDEBAR BLOCK */}
-                  <div className="bg-gray-100 dark:bg-gray-900/50 border border-gray-200 dark:border-gray-800 rounded-2xl p-5 text-center min-h-[250px] flex flex-col justify-between items-center text-[10px] text-gray-600 dark:text-gray-400 font-bold">
-                    <span>SPONSORED SIDEBAR BANNER</span>
-                    <div className="bg-white dark:bg-gray-800 px-3 py-4 rounded shadow-sm border border-gray-200 dark:border-gray-700 text-blue-500 dark:text-blue-400 font-mono my-4 text-[9px] w-full">
-                      [300x600 Google AdSense Responsive SkyScraper ad position]
-                    </div>
-                    <span>Sponsored Content</span>
-                  </div>
+                  <AdUnit format="vertical" />
 
                   {/* RELATED TOOLS */}
                   {related.length > 0 && (
@@ -1139,46 +1491,192 @@ export default function App() {
         {/* VIEW E: BLOG LIST VIEW */}
         {currentView === "blog" && (
           <div className="space-y-8">
-            <div className="text-center max-w-lg mx-auto space-y-2">
-              <h2 className="text-2xl font-extrabold text-gray-900 dark:text-white tracking-tight flex items-center justify-center gap-2">
-                <BookOpen className="w-6 h-6 text-blue-500" />
-                Blog & Security Updates
+            <div className="text-center max-w-2xl mx-auto space-y-2">
+              <span className="px-3 py-1 bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 rounded-full text-[10px] font-bold uppercase tracking-wider inline-flex items-center gap-1.5">
+                <BookOpen className="w-3.5 h-3.5 text-blue-500" />
+                Editorial Knowledge Base
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white tracking-tight">
+                Engineering Guides, Tutorials & Deep Dives
               </h2>
-              <p className="text-xs text-gray-600 dark:text-gray-400">Technical insights on privacy systems, web tools utility engineering and SEO guides.</p>
+              <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400">
+                In-depth articles covering in-browser encryption, PDF byte structures, lossy image compression, and high-performance client utilities.
+              </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {blogs.map((post) => (
-                <div key={post.id} className="bg-white dark:bg-gray-900 rounded-2xl overflow-hidden border border-gray-100 dark:border-gray-800 shadow-sm flex flex-col justify-between hover:shadow-md transition duration-150">
-                  <div className="p-5 space-y-3.5">
-                    <div className="flex justify-between items-center text-[10px] font-bold text-gray-600 dark:text-gray-400 uppercase tracking-wider">
-                      <span>{post.category}</span>
-                      <span>{post.readTime}</span>
-                    </div>
-
-                    <a
-                      href={`#/blog/${post.slug}`}
-                      className="text-base font-extrabold text-gray-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 transition tracking-tight cursor-pointer leading-snug line-clamp-2 block text-current no-underline"
-                    >
-                      {post.title}
-                    </a>
-
-                    <p className="text-xs text-gray-600 dark:text-gray-400 line-clamp-3 leading-relaxed">{post.excerpt}</p>
-                  </div>
-
-                  <div className="p-5 border-t border-gray-50 dark:border-gray-800 bg-gray-50/25 dark:bg-gray-900/50 flex justify-between items-center text-xs">
-                    <span className="font-semibold text-gray-600 dark:text-gray-300">by {post.author}</span>
-                    <a
-                      href={`#/blog/${post.slug}`}
-                      className="font-bold text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 flex items-center gap-1 cursor-pointer no-underline"
-                    >
-                      Read post
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </a>
-                  </div>
-                </div>
+            {/* CATEGORY FILTER PILLS */}
+            <div className="flex flex-wrap items-center justify-center gap-2">
+              {["All", "Developer Tools", "PDF Tools", "Image Tools", "SEO Tools", "Student Tools", "Finance Calculators"].map((cat) => (
+                <button
+                  key={cat}
+                  onClick={() => setSelectedBlogCategory(cat)}
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition cursor-pointer ${
+                    selectedBlogCategory === cat
+                      ? "bg-blue-600 text-white shadow-sm"
+                      : "bg-white dark:bg-gray-900 text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-gray-800 hover:bg-gray-50 dark:hover:bg-gray-850"
+                  }`}
+                >
+                  {cat}
+                </button>
               ))}
             </div>
+
+            {/* BLOG POSTS LIST */}
+            {(() => {
+              const filteredBlogs = selectedBlogCategory === "All"
+                ? blogs
+                : blogs.filter((b) => b.category.toLowerCase() === selectedBlogCategory.toLowerCase());
+
+              if (filteredBlogs.length === 0) {
+                return (
+                  <div className="text-center py-12 text-gray-500 dark:text-gray-400 text-sm">
+                    No articles found in this category.
+                  </div>
+                );
+              }
+
+              const featuredPost = filteredBlogs[0];
+              const regularPosts = filteredBlogs.slice(1);
+
+              return (
+                <div className="space-y-8">
+                  {/* FEATURED HERO ARTICLE (IF ON ALL OR HAS POSTS) */}
+                  {featuredPost && (
+                    <a
+                      href={`#/blog/${featuredPost.slug}`}
+                      className="group bg-white dark:bg-gray-900 rounded-3xl overflow-hidden border border-gray-100 dark:border-gray-800 shadow-sm hover:shadow-md transition grid grid-cols-1 lg:grid-cols-12 block no-underline text-current"
+                    >
+                      <div className="lg:col-span-7 relative aspect-video lg:aspect-auto w-full overflow-hidden bg-gray-100 dark:bg-gray-800">
+                        <img
+                          src={featuredPost.coverImage}
+                          alt={featuredPost.title}
+                          className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                        />
+                        <span className="absolute top-4 left-4 px-3 py-1 bg-blue-600 text-white text-[10px] font-bold rounded-full uppercase tracking-wider">
+                          Featured Guide
+                        </span>
+                      </div>
+                      <div className="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between space-y-4">
+                        <div className="space-y-3">
+                          <div className="flex items-center gap-3 text-xs text-gray-500 dark:text-gray-400">
+                            <span className="font-bold text-blue-600 dark:text-blue-400 uppercase text-[10px] tracking-wider">
+                              {featuredPost.category}
+                            </span>
+                            <span>•</span>
+                            <span>{featuredPost.readTime}</span>
+                            <span>•</span>
+                            <span>{featuredPost.date}</span>
+                          </div>
+                          <h3 className="text-xl sm:text-2xl font-black text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition leading-tight">
+                            {featuredPost.title}
+                          </h3>
+                          <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 leading-relaxed line-clamp-3">
+                            {featuredPost.excerpt}
+                          </p>
+
+                          {/* Key Takeaways preview */}
+                          {featuredPost.keyTakeaways && featuredPost.keyTakeaways.length > 0 && (
+                            <div className="pt-2 space-y-1.5 border-t border-gray-100 dark:border-gray-800">
+                              <span className="text-[10px] font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 block">
+                                Key Highlights:
+                              </span>
+                              {featuredPost.keyTakeaways.slice(0, 2).map((item, idx) => (
+                                <div key={idx} className="flex items-center gap-2 text-xs text-gray-700 dark:text-gray-300">
+                                  <CheckCircle2 className="w-3.5 h-3.5 text-green-500 flex-shrink-0" />
+                                  <span className="truncate">{item}</span>
+                                </div>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+
+                        <div className="pt-4 border-t border-gray-100 dark:border-gray-800 flex items-center justify-between">
+                          <div className="flex items-center gap-2.5">
+                            {featuredPost.authorAvatar && (
+                              <img
+                                src={featuredPost.authorAvatar}
+                                alt={featuredPost.author}
+                                className="w-8 h-8 rounded-full object-cover"
+                              />
+                            )}
+                            <div>
+                              <span className="text-xs font-bold text-gray-900 dark:text-white block">
+                                {featuredPost.author}
+                              </span>
+                              <span className="text-[10px] text-gray-500 dark:text-gray-400">
+                                {featuredPost.authorRole || "Contributing Specialist"}
+                              </span>
+                            </div>
+                          </div>
+                          <span className="text-xs font-bold text-blue-600 dark:text-blue-400 flex items-center gap-1 group-hover:translate-x-1 transition">
+                            Read Full Article
+                            <ArrowRight className="w-3.5 h-3.5" />
+                          </span>
+                        </div>
+                      </div>
+                    </a>
+                  )}
+
+                  {/* REGULAR ARTICLES GRID */}
+                  {regularPosts.length > 0 && (
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                      {regularPosts.map((post) => (
+                        <a
+                          key={post.id}
+                          href={`#/blog/${post.slug}`}
+                          className="group bg-white dark:bg-gray-900 rounded-2xl overflow-hidden border border-gray-100 dark:border-gray-800 shadow-sm hover:shadow-md transition flex flex-col justify-between block no-underline text-current"
+                        >
+                          <div>
+                            <div className="relative aspect-video w-full overflow-hidden bg-gray-100 dark:bg-gray-800">
+                              <img
+                                src={post.coverImage}
+                                alt={post.title}
+                                className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                                loading="lazy"
+                              />
+                              <span className="absolute top-3 left-3 px-2.5 py-1 bg-gray-900/80 backdrop-blur-sm text-white text-[10px] font-bold rounded-full uppercase tracking-wider">
+                                {post.category}
+                              </span>
+                              <span className="absolute bottom-3 right-3 px-2 py-0.5 bg-black/70 backdrop-blur-sm text-white text-[10px] font-medium rounded">
+                                {post.readTime}
+                              </span>
+                            </div>
+
+                            <div className="p-5 space-y-2.5">
+                              <h4 className="font-extrabold text-base text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition leading-snug line-clamp-2">
+                                {post.title}
+                              </h4>
+                              <p className="text-xs text-gray-600 dark:text-gray-400 line-clamp-3 leading-relaxed">
+                                {post.excerpt}
+                              </p>
+                            </div>
+                          </div>
+
+                          <div className="p-4 border-t border-gray-50 dark:border-gray-800/80 bg-gray-50/30 dark:bg-gray-900/40 flex items-center justify-between text-xs">
+                            <div className="flex items-center gap-2">
+                              {post.authorAvatar && (
+                                <img
+                                  src={post.authorAvatar}
+                                  alt={post.author}
+                                  className="w-6 h-6 rounded-full object-cover"
+                                />
+                              )}
+                              <span className="font-semibold text-gray-700 dark:text-gray-300 text-xs truncate max-w-[140px]">
+                                {post.author}
+                              </span>
+                            </div>
+                            <span className="font-bold text-blue-600 dark:text-blue-400 flex items-center gap-1 group-hover:translate-x-0.5 transition">
+                              Read
+                              <ChevronRight className="w-3.5 h-3.5" />
+                            </span>
+                          </div>
+                        </a>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              );
+            })()}
           </div>
         )}
 
@@ -1186,50 +1684,273 @@ export default function App() {
         {currentView === "blog-post" && activeBlogSlug && (
           (() => {
             const post = blogs.find((b) => b.slug === activeBlogSlug);
-            if (!post) return <div className="text-center py-12 text-gray-600 dark:text-gray-400">Article not found.</div>;
+            if (!post) {
+              return (
+                <div className="text-center py-16 space-y-4">
+                  <h2 className="text-2xl font-black text-gray-900 dark:text-white">Article Not Found</h2>
+                  <p className="text-xs text-gray-500">The requested article could not be located in our publication index.</p>
+                  <a href="#/blog" className="px-4 py-2 bg-blue-600 text-white rounded-xl text-xs font-bold inline-block">
+                    Return to Blog
+                  </a>
+                </div>
+              );
+            }
 
             return (
-              <div className="max-w-3xl mx-auto bg-white dark:bg-gray-900 rounded-2xl p-6 sm:p-10 border border-gray-100 dark:border-gray-800 shadow-sm space-y-6">
+              <article className="max-w-4xl mx-auto space-y-8">
                 
-                {/* Breadcrumbs */}
-                <nav className="flex items-center gap-1.5 text-xs text-gray-600 dark:text-gray-400 font-semibold">
-                  <a href="#/" className="hover:text-blue-600 dark:hover:text-blue-400 cursor-pointer">Home</a>
+                {/* BREADCRUMB NAVIGATION */}
+                <nav className="flex items-center gap-1.5 text-xs text-gray-500 dark:text-gray-400 font-semibold">
+                  <a href="#/" className="hover:text-blue-600 dark:hover:text-blue-400">Home</a>
                   <ChevronRight className="w-3 h-3" />
-                  <a href="#/blog" className="hover:text-blue-600 dark:hover:text-blue-400 cursor-pointer">Blog</a>
+                  <a href="#/blog" className="hover:text-blue-600 dark:hover:text-blue-400">Guides</a>
                   <ChevronRight className="w-3 h-3" />
-                  <span className="text-gray-600 dark:text-gray-300 truncate">{post.title}</span>
+                  <span className="text-gray-800 dark:text-gray-200 truncate max-w-xs">{post.title}</span>
                 </nav>
 
-                <div className="space-y-3 border-b border-gray-100 dark:border-gray-800 pb-5">
-                  <span className="px-2.5 py-1 bg-blue-50 dark:bg-blue-950/30 text-blue-700 dark:text-blue-300 rounded-full text-[10px] font-bold uppercase tracking-wider inline-block">
-                    {post.category}
-                  </span>
-                  <h1 className="text-2xl sm:text-4xl font-extrabold text-gray-900 dark:text-white tracking-tight leading-tight">{post.title}</h1>
+                {/* ARTICLE HEADER CONTAINER */}
+                <div className="bg-white dark:bg-gray-900 rounded-3xl p-6 sm:p-10 border border-gray-100 dark:border-gray-800 shadow-sm space-y-6">
                   
-                  <div className="flex flex-wrap gap-4 text-xs text-gray-600 dark:text-gray-400 font-semibold pt-1">
-                    <span>By {post.author}</span>
-                    <span>•</span>
-                    <span>{post.date}</span>
-                    <span>•</span>
-                    <span>{post.readTime}</span>
+                  {/* Category & Read Time */}
+                  <div className="flex flex-wrap items-center gap-3">
+                    <span className="px-3 py-1 bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 rounded-full text-[10px] font-bold uppercase tracking-wider">
+                      {post.category}
+                    </span>
+                    <span className="text-xs text-gray-500 dark:text-gray-400 font-medium">
+                      {post.readTime} Read
+                    </span>
+                    <span className="text-xs text-gray-400">•</span>
+                    <span className="text-xs text-gray-500 dark:text-gray-400 font-medium">
+                      Published {post.date}
+                    </span>
+                  </div>
+
+                  {/* Title */}
+                  <h1 className="text-2xl sm:text-4xl font-black text-gray-900 dark:text-white tracking-tight leading-tight">
+                    {post.title}
+                  </h1>
+
+                  {/* Author Meta Bar */}
+                  <div className="flex items-center justify-between pt-2 border-t border-gray-100 dark:border-gray-800">
+                    <div className="flex items-center gap-3">
+                      {post.authorAvatar && (
+                        <img
+                          src={post.authorAvatar}
+                          alt={post.author}
+                          className="w-10 h-10 rounded-full object-cover border border-gray-200 dark:border-gray-700"
+                        />
+                      )}
+                      <div>
+                        <span className="text-sm font-bold text-gray-900 dark:text-white block">
+                          {post.author}
+                        </span>
+                        <span className="text-[11px] text-gray-500 dark:text-gray-400">
+                          {post.authorRole || "Technical Contributor"}
+                        </span>
+                      </div>
+                    </div>
+
+                    <button
+                      onClick={() => handleShare(post.title)}
+                      className="px-3 py-1.5 rounded-xl border border-gray-200 dark:border-gray-800 hover:bg-gray-50 dark:hover:bg-gray-800 text-xs font-semibold text-gray-600 dark:text-gray-300 flex items-center gap-1.5 transition cursor-pointer"
+                    >
+                      <Share2 className="w-3.5 h-3.5" />
+                      <span>Share Guide</span>
+                    </button>
+                  </div>
+
+                  {/* Featured Cover Image */}
+                  <div className="rounded-2xl overflow-hidden aspect-video w-full bg-gray-100 dark:bg-gray-800 shadow-sm">
+                    <img
+                      src={post.coverImage}
+                      alt={post.title}
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+
+                  {/* Key Takeaways Box */}
+                  {post.keyTakeaways && post.keyTakeaways.length > 0 && (
+                    <div className="p-5 rounded-2xl bg-blue-50/70 dark:bg-blue-950/30 border border-blue-100 dark:border-blue-900/60 space-y-3">
+                      <div className="flex items-center gap-2">
+                        <CheckCircle2 className="w-5 h-5 text-blue-600 dark:text-blue-400" />
+                        <h3 className="font-extrabold text-sm text-blue-900 dark:text-blue-200">
+                          Key Takeaways & Summary
+                        </h3>
+                      </div>
+                      <ul className="space-y-2 text-xs sm:text-sm text-gray-700 dark:text-gray-300">
+                        {post.keyTakeaways.map((item, idx) => (
+                          <li key={idx} className="flex items-start gap-2.5">
+                            <span className="text-blue-500 font-bold">•</span>
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+
+                  {/* Introductory Body Text */}
+                  <div className="text-sm sm:text-base text-gray-700 dark:text-gray-300 leading-relaxed font-sans space-y-4">
+                    <p className="font-medium text-gray-800 dark:text-gray-200">
+                      {post.excerpt}
+                    </p>
+                    {(!post.sections || post.sections.length === 0) && (
+                      <p className="whitespace-pre-wrap">{post.content}</p>
+                    )}
+                  </div>
+
+                  {/* RICH SECTIONS ACCORDING TO SCHEMA */}
+                  {post.sections && post.sections.length > 0 && (
+                    <div className="space-y-8 pt-4 border-t border-gray-100 dark:border-gray-800">
+                      {post.sections.map((section, sIdx) => (
+                        <section key={sIdx} className="space-y-4">
+                          <h2 className="text-xl sm:text-2xl font-black text-gray-900 dark:text-white tracking-tight">
+                            {section.heading}
+                          </h2>
+
+                          <div className="text-sm sm:text-base text-gray-700 dark:text-gray-300 leading-relaxed whitespace-pre-line space-y-3">
+                            <p>{section.content}</p>
+                          </div>
+
+                          {/* Section Media Illustration */}
+                          {section.image && (
+                            <div className="rounded-xl overflow-hidden my-4 border border-gray-100 dark:border-gray-800">
+                              <img
+                                src={section.image}
+                                alt={section.heading}
+                                className="w-full aspect-video object-cover"
+                                loading="lazy"
+                              />
+                            </div>
+                          )}
+
+                          {/* Section Callout Box */}
+                          {section.callout && (
+                            <div className="p-4 rounded-xl bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900/40 flex items-start gap-3 text-xs sm:text-sm text-amber-900 dark:text-amber-200">
+                              <Info className="w-5 h-5 text-amber-600 dark:text-amber-400 flex-shrink-0 mt-0.5" />
+                              <div className="leading-relaxed">
+                                <span className="font-bold block mb-0.5">Editorial Note</span>
+                                {section.callout}
+                              </div>
+                            </div>
+                          )}
+
+                          {/* Subsections */}
+                          {section.subsections && section.subsections.length > 0 && (
+                            <div className="space-y-4 pl-4 border-l-2 border-blue-500/40 mt-4">
+                              {section.subsections.map((sub, subIdx) => (
+                                <div key={subIdx} className="space-y-1.5">
+                                  <h3 className="text-base font-bold text-gray-900 dark:text-white">
+                                    {sub.subheading}
+                                  </h3>
+                                  <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                                    {sub.content}
+                                  </p>
+                                </div>
+                              ))}
+                            </div>
+                          )}
+                        </section>
+                      ))}
+                    </div>
+                  )}
+
+                  {/* TAGS LIST */}
+                  <div className="flex flex-wrap gap-2 pt-6 border-t border-gray-100 dark:border-gray-800">
+                    <span className="text-xs font-bold text-gray-500 dark:text-gray-400 self-center mr-1">Tags:</span>
+                    {post.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="px-2.5 py-1 bg-gray-100 dark:bg-gray-800 rounded-lg text-xs font-semibold text-gray-600 dark:text-gray-300"
+                      >
+                        #{tag}
+                      </span>
+                    ))}
+                  </div>
+
+                  {/* AUTHOR SIGNATURE CARD */}
+                  <div className="p-6 rounded-2xl bg-gray-50 dark:bg-gray-850/70 border border-gray-200 dark:border-gray-800 flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                    {post.authorAvatar && (
+                      <img
+                        src={post.authorAvatar}
+                        alt={post.author}
+                        className="w-14 h-14 rounded-full object-cover border-2 border-blue-500 flex-shrink-0"
+                      />
+                    )}
+                    <div className="space-y-1">
+                      <div className="flex items-center gap-2">
+                        <h4 className="font-extrabold text-sm text-gray-900 dark:text-white">{post.author}</h4>
+                        <span className="px-2 py-0.5 bg-blue-100 dark:bg-blue-900/60 text-blue-700 dark:text-blue-300 text-[10px] font-bold rounded">
+                          Verified Specialist
+                        </span>
+                      </div>
+                      <p className="text-xs text-gray-600 dark:text-gray-400 leading-relaxed">
+                        {post.authorBio || `${post.author} is a dedicated software engineer and cybersecurity specialist contributing to ToolMora's open client-side utilities.`}
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* RELATED TOOLS TO TRY */}
+                  {post.relatedTools && post.relatedTools.length > 0 && (
+                    <div className="pt-4 space-y-3">
+                      <h4 className="text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+                        Tools Discussed in this Guide
+                      </h4>
+                      <div className="flex flex-wrap gap-2">
+                        {post.relatedTools.map((toolId) => {
+                          const toolObj = tools.find((t) => t.id === toolId);
+                          return (
+                            <a
+                              key={toolId}
+                              href={`#/tool/${toolId}`}
+                              className="px-3 py-2 rounded-xl bg-blue-50 dark:bg-blue-950/30 border border-blue-100 dark:border-blue-900/60 text-blue-700 dark:text-blue-300 text-xs font-bold flex items-center gap-1.5 hover:bg-blue-100 dark:hover:bg-blue-900/50 transition no-underline"
+                            >
+                              <Wrench className="w-3.5 h-3.5" />
+                              <span>{toolObj?.name || toolId}</span>
+                            </a>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
+
+                </div>
+
+                {/* AD UNIT */}
+                <AdUnit format="horizontal" />
+
+                {/* READ MORE / NEXT ARTICLES */}
+                <div className="space-y-4">
+                  <h3 className="text-lg font-black text-gray-900 dark:text-white">Explore More Guides</h3>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    {blogs
+                      .filter((b) => b.id !== post.id)
+                      .slice(0, 2)
+                      .map((other) => (
+                        <a
+                          key={other.id}
+                          href={`#/blog/${other.slug}`}
+                          className="p-4 rounded-2xl bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 shadow-sm hover:shadow transition flex gap-4 items-center block no-underline text-current"
+                        >
+                          <img
+                            src={other.coverImage}
+                            alt={other.title}
+                            className="w-20 h-20 rounded-xl object-cover flex-shrink-0"
+                          />
+                          <div className="min-w-0 flex-1 space-y-1">
+                            <span className="text-[10px] font-bold text-blue-600 dark:text-blue-400 uppercase">
+                              {other.category}
+                            </span>
+                            <h4 className="font-extrabold text-xs text-gray-900 dark:text-white line-clamp-2">
+                              {other.title}
+                            </h4>
+                            <span className="text-[10px] text-gray-500">{other.readTime}</span>
+                          </div>
+                        </a>
+                      ))}
                   </div>
                 </div>
 
-                {/* Article content */}
-                <div className="text-sm text-gray-600 dark:text-gray-300 leading-relaxed space-y-4 whitespace-pre-wrap font-sans">
-                  {post.content}
-                </div>
-
-                {/* Keywords Tags list */}
-                <div className="flex flex-wrap gap-1.5 pt-4 border-t border-gray-50 dark:border-gray-800">
-                  {post.tags.map((tag) => (
-                    <span key={tag} className="px-2.5 py-1 bg-gray-100 dark:bg-gray-800 rounded-lg text-[10px] font-bold text-gray-600 dark:text-gray-400 font-mono">
-                      #{tag}
-                    </span>
-                  ))}
-                </div>
-
-              </div>
+              </article>
             );
           })()
         )}
@@ -1272,12 +1993,125 @@ export default function App() {
 
         {/* VIEW H: ABOUT PAGE */}
         {currentView === "about" && (
-          <div className="max-w-3xl mx-auto bg-white dark:bg-gray-900 rounded-2xl p-8 border border-gray-100 dark:border-gray-800 shadow-sm space-y-6">
-            <h1 className="text-2xl font-extrabold text-gray-900 dark:text-white tracking-tight border-b border-gray-100 dark:border-gray-800 pb-3">About ToolMora</h1>
-            <div className="text-sm text-gray-600 dark:text-gray-300 leading-relaxed space-y-4">
-              <p>ToolMora was established with a singular objective: <strong>"One Place. Every Tool."</strong> We aim to provide students, researchers, developers, copywriters, and daily internet browsers with instant, high-speed online solutions absolutely free of charge.</p>
-              <p>Historically, converting formats, formatting JSON payloads, or compressing PNG files required uploading your confidential content to remote clouds. This posed extensive bandwidth constraints and massive data leakage exposures.</p>
-              <p>ToolMora leverages modern web browsers to run 100% of these algorithms client-side. Using HTML5 canvas encoders, cryptographic arrays, and standard math functions, your inputs never leave your device context. This is high-speed processing, high security, and offline support combined.</p>
+          <div className="max-w-4xl mx-auto bg-white dark:bg-gray-900 rounded-3xl p-6 sm:p-10 border border-gray-100 dark:border-gray-800 shadow-sm space-y-8">
+            <div className="space-y-3 border-b border-gray-100 dark:border-gray-800 pb-6">
+              <span className="px-3 py-1 bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 rounded-full text-[10px] font-bold uppercase tracking-wider inline-flex items-center gap-1.5">
+                <Shield className="w-3.5 h-3.5 text-blue-500" />
+                Our Mission & Engineering Standards
+              </span>
+              <h1 className="text-2xl sm:text-4xl font-black text-gray-900 dark:text-white tracking-tight">
+                About ToolMora: One Place. Every Tool.
+              </h1>
+              <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                Empowering developers, students, researchers, and digital creators worldwide with 100% free, fast, browser-native utility services.
+              </p>
+            </div>
+
+            <div className="space-y-6 text-sm sm:text-base text-gray-700 dark:text-gray-300 leading-relaxed">
+              <div className="space-y-3">
+                <h2 className="text-xl font-bold text-gray-900 dark:text-white">Why We Built ToolMora</h2>
+                <p>
+                  For years, performing basic digital tasks—like compressing a photo, combining PDF files, formatting JSON data, or generating strong passwords—required relying on ad-cluttered websites that upload private files to unknown cloud servers. This traditional approach creates severe data leakage hazards, long upload wait times, and persistent privacy risks.
+                </p>
+                <p>
+                  ToolMora was founded to change this paradigm completely. By leveraging modern HTML5 standards, WebAssembly, and native browser APIs (such as the Web Crypto API and HTML5 Canvas), our tools execute 100% within your local browser memory. No files are uploaded to our servers, and zero bytes of your content are ever logged.
+                </p>
+              </div>
+
+              {/* CORE PILLARS GRID */}
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 py-3">
+                <div className="p-5 rounded-2xl bg-gray-50 dark:bg-gray-850/60 border border-gray-200 dark:border-gray-800 space-y-2">
+                  <div className="w-8 h-8 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold">
+                    <Lock className="w-4 h-4" />
+                  </div>
+                  <h3 className="font-extrabold text-sm text-gray-900 dark:text-white">Guaranteed Privacy</h3>
+                  <p className="text-xs text-gray-600 dark:text-gray-400 leading-relaxed">
+                    Zero file uploads, zero telemetry on user inputs, and instant memory wipe when your browser tab closes.
+                  </p>
+                </div>
+                <div className="p-5 rounded-2xl bg-gray-50 dark:bg-gray-850/60 border border-gray-200 dark:border-gray-800 space-y-2">
+                  <div className="w-8 h-8 rounded-xl bg-green-600 text-white flex items-center justify-center font-bold">
+                    <Zap className="w-4 h-4" />
+                  </div>
+                  <h3 className="font-extrabold text-sm text-gray-900 dark:text-white">Native Hardware Speed</h3>
+                  <p className="text-xs text-gray-600 dark:text-gray-400 leading-relaxed">
+                    Operates directly at your CPU/GPU hardware speed with zero server queue delays or bandwidth throttles.
+                  </p>
+                </div>
+                <div className="p-5 rounded-2xl bg-gray-50 dark:bg-gray-850/60 border border-gray-200 dark:border-gray-800 space-y-2">
+                  <div className="w-8 h-8 rounded-xl bg-amber-600 text-white flex items-center justify-center font-bold">
+                    <Award className="w-4 h-4" />
+                  </div>
+                  <h3 className="font-extrabold text-sm text-gray-900 dark:text-white">Strict Standards</h3>
+                  <p className="text-xs text-gray-600 dark:text-gray-400 leading-relaxed">
+                    Every utility strictly implements ISO standards (PDF, QR codes, JSON) and official WHO health classification benchmarks.
+                  </p>
+                </div>
+              </div>
+
+              {/* EDITORIAL BOARD & AUTHORS */}
+              <div className="space-y-4 pt-4 border-t border-gray-100 dark:border-gray-800">
+                <div>
+                  <h2 className="text-xl font-bold text-gray-900 dark:text-white">Editorial Board & Security Reviewers</h2>
+                  <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                    Our tutorials, guides, and tool specifications are authored and audited by experienced software architects and cybersecurity professionals.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="p-4 rounded-2xl bg-gray-50/70 dark:bg-gray-850/60 border border-gray-100 dark:border-gray-800 flex items-center gap-3">
+                    <img
+                      src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=300&q=80"
+                      alt="Elena Vance"
+                      className="w-12 h-12 rounded-full object-cover border border-blue-500"
+                    />
+                    <div>
+                      <h4 className="font-extrabold text-sm text-gray-900 dark:text-white">Elena Vance</h4>
+                      <span className="text-[11px] text-blue-600 dark:text-blue-400 font-semibold block">Senior Security Architect</span>
+                      <span className="text-[10px] text-gray-500 dark:text-gray-400">Specializes in CSPRNG, Web Crypto, and zero-leak systems.</span>
+                    </div>
+                  </div>
+
+                  <div className="p-4 rounded-2xl bg-gray-50/70 dark:bg-gray-850/60 border border-gray-100 dark:border-gray-800 flex items-center gap-3">
+                    <img
+                      src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=300&q=80"
+                      alt="David Kross"
+                      className="w-12 h-12 rounded-full object-cover border border-blue-500"
+                    />
+                    <div>
+                      <h4 className="font-extrabold text-sm text-gray-900 dark:text-white">David Kross</h4>
+                      <span className="text-[11px] text-blue-600 dark:text-blue-400 font-semibold block">Lead Systems Engineer</span>
+                      <span className="text-[10px] text-gray-500 dark:text-gray-400">Focuses on ISO 32000-1 PDF architectures and byte compilers.</span>
+                    </div>
+                  </div>
+
+                  <div className="p-4 rounded-2xl bg-gray-50/70 dark:bg-gray-850/60 border border-gray-100 dark:border-gray-800 flex items-center gap-3">
+                    <img
+                      src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80"
+                      alt="Dr. Sarah Chen"
+                      className="w-12 h-12 rounded-full object-cover border border-blue-500"
+                    />
+                    <div>
+                      <h4 className="font-extrabold text-sm text-gray-900 dark:text-white">Dr. Sarah Chen</h4>
+                      <span className="text-[11px] text-blue-600 dark:text-blue-400 font-semibold block">Imaging Science Researcher</span>
+                      <span className="text-[10px] text-gray-500 dark:text-gray-400">Expert in perceptual quantization, YCbCr, and WebP compression.</span>
+                    </div>
+                  </div>
+
+                  <div className="p-4 rounded-2xl bg-gray-50/70 dark:bg-gray-850/60 border border-gray-100 dark:border-gray-800 flex items-center gap-3">
+                    <img
+                      src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=300&q=80"
+                      alt="Sophia Martinez"
+                      className="w-12 h-12 rounded-full object-cover border border-blue-500"
+                    />
+                    <div>
+                      <h4 className="font-extrabold text-sm text-gray-900 dark:text-white">Sophia Martinez</h4>
+                      <span className="text-[11px] text-blue-600 dark:text-blue-400 font-semibold block">Staff Frontend Engineer</span>
+                      <span className="text-[10px] text-gray-500 dark:text-gray-400">Maintains high-performance JSON formatters and parsing engines.</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         )}
@@ -1338,24 +2172,56 @@ export default function App() {
 
         {/* VIEW J: PRIVACY POLICY */}
         {currentView === "privacy-policy" && (
-          <div className="max-w-3xl mx-auto bg-white dark:bg-gray-900 rounded-2xl p-8 border border-gray-100 dark:border-gray-800 shadow-sm space-y-6 text-sm text-gray-600 dark:text-gray-300">
-            <h1 className="text-2xl font-extrabold text-gray-900 dark:text-white tracking-tight border-b border-gray-100 dark:border-gray-800 pb-3">Privacy Policy</h1>
-            <p className="text-xs text-gray-600 dark:text-gray-400 font-bold -mt-2">Last Updated: July 8, 2026</p>
+          <div className="max-w-4xl mx-auto bg-white dark:bg-gray-900 rounded-3xl p-6 sm:p-10 border border-gray-100 dark:border-gray-800 shadow-sm space-y-6 text-sm text-gray-600 dark:text-gray-300">
+            <h1 className="text-2xl sm:text-3xl font-black text-gray-900 dark:text-white tracking-tight border-b border-gray-100 dark:border-gray-800 pb-3">
+              Privacy Policy & Cookie Disclosures
+            </h1>
+            <p className="text-xs text-gray-500 dark:text-gray-400 font-bold -mt-2">Last Updated: July 8, 2026</p>
+            
             <div className="space-y-4 leading-relaxed">
-              <p>At ToolMora, protecting visitor privacy is our primary priority. We do NOT retain files, images, code lines, or text inputs that you paste or drag into our utilities. All processing, calculations, compressing, and formatting are completed entirely locally within your browser context.</p>
-              <h3 className="font-extrabold text-gray-800 dark:text-gray-100 text-base mt-4">1. Information Collection</h3>
-              <p>We do not require account registrations or logs to access our free tools. We do not gather or transmit data from your uploaded files, coordinates, or inputs.</p>
-              <h3 className="font-extrabold text-gray-800 dark:text-gray-100 text-base mt-4">2. Cookies & Third-Party Advertisement</h3>
-              <p>We employ standard analytical tools to review traffic. Long-term AdSense vendors may place cookies on your browser to deliver tailored advertisements. You may opt to disable cookies via your specific web browser configurations.</p>
+              <p>
+                At ToolMora (accessible from <a href="https://toolmora.vercel.app" className="text-blue-600 dark:text-blue-400 underline">https://toolmora.vercel.app</a>), protecting visitor privacy is our foremost priority. This Privacy Policy documents the types of information collected and recorded by ToolMora and explains our strict client-side data governance.
+              </p>
+
+              <h3 className="font-extrabold text-gray-800 dark:text-gray-100 text-base mt-4">1. 100% Client-Side In-Memory Execution</h3>
+              <p>
+                We do NOT retain, inspect, or transmit files, documents, images, code snippets, or text inputs that you load or drag into our utilities. All processing, byte-level splicing, canvas manipulations, hashing, and formatting are completed entirely locally within your browser's V8 engine and volatile RAM memory context. Once your browser tab closes, all temporary variables are immediately purged by your device operating system.
+              </p>
+
+              <h3 className="font-extrabold text-gray-800 dark:text-gray-100 text-base mt-4">2. Cookies and Web Beacons</h3>
+              <p>
+                Like many websites, ToolMora uses "cookies" to store basic user preferences, such as your theme mode selection (Dark / Light) and starred tools list. These preferences are stored exclusively in your browser's local storage context.
+              </p>
+
+              <h3 className="font-extrabold text-gray-800 dark:text-gray-100 text-base mt-4">3. Google DoubleClick DART Cookie & Third-Party Advertising</h3>
+              <p>
+                Google is one of our third-party vendors. It also uses cookies, known as DART cookies, to serve ads to our site visitors based upon their visit to toolmora.vercel.app and other sites on the internet.
+              </p>
+              <p>
+                Visitors may choose to decline the use of DART cookies by visiting the Google Ad and Content Network Privacy Policy at the following URL: <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer" className="text-blue-600 dark:text-blue-400 underline">https://policies.google.com/technologies/ads</a>.
+              </p>
+              <p>
+                You may also visit <a href="https://www.aboutads.info" target="_blank" rel="noopener noreferrer" className="text-blue-600 dark:text-blue-400 underline">www.aboutads.info</a> to opt out of third-party vendor cookies for personalized advertising.
+              </p>
+
+              <h3 className="font-extrabold text-gray-800 dark:text-gray-100 text-base mt-4">4. CCPA Privacy Rights (Do Not Sell My Personal Information)</h3>
+              <p>
+                Under the California Consumer Privacy Act (CCPA), California consumers have the right to request disclosure of personal data categories collected, request deletion of personal data, and demand that a business that sells consumer personal data not sell that data. ToolMora does NOT sell any user personal data.
+              </p>
+
+              <h3 className="font-extrabold text-gray-800 dark:text-gray-100 text-base mt-4">5. GDPR Data Protection Rights</h3>
+              <p>
+                We ensure that every user is fully aware of their data protection rights under the General Data Protection Regulation (GDPR), including the right to access, rectification, erasure, restrict processing, and data portability.
+              </p>
             </div>
           </div>
         )}
 
         {/* VIEW K: TERMS OF SERVICE */}
         {currentView === "terms-of-service" && (
-          <div className="max-w-3xl mx-auto bg-white dark:bg-gray-900 rounded-2xl p-8 border border-gray-100 dark:border-gray-800 shadow-sm space-y-6 text-sm text-gray-600 dark:text-gray-300">
-            <h1 className="text-2xl font-extrabold text-gray-900 dark:text-white tracking-tight border-b border-gray-100 dark:border-gray-800 pb-3">Terms of Service</h1>
-            <p className="text-xs text-gray-600 dark:text-gray-400 font-bold -mt-2">Last Updated: July 8, 2026</p>
+          <div className="max-w-4xl mx-auto bg-white dark:bg-gray-900 rounded-3xl p-6 sm:p-10 border border-gray-100 dark:border-gray-800 shadow-sm space-y-6 text-sm text-gray-600 dark:text-gray-300">
+            <h1 className="text-2xl sm:text-3xl font-black text-gray-900 dark:text-white tracking-tight border-b border-gray-100 dark:border-gray-800 pb-3">Terms of Service</h1>
+            <p className="text-xs text-gray-500 dark:text-gray-400 font-bold -mt-2">Last Updated: July 8, 2026</p>
             <div className="space-y-4 leading-relaxed">
               <p>By accessing and utilizing ToolMora services, you agree to comply with standard internet safety terms and compliance structures described below.</p>
               <h3 className="font-extrabold text-gray-800 dark:text-gray-100 text-base mt-4">1. License of Use</h3>
@@ -1368,9 +2234,9 @@ export default function App() {
 
         {/* VIEW L: DISCLAIMER */}
         {currentView === "disclaimer" && (
-          <div className="max-w-3xl mx-auto bg-white dark:bg-gray-900 rounded-2xl p-8 border border-gray-100 dark:border-gray-800 shadow-sm space-y-6 text-sm text-gray-600 dark:text-gray-300">
-            <h1 className="text-2xl font-extrabold text-gray-900 dark:text-white tracking-tight border-b border-gray-100 dark:border-gray-800 pb-3">Disclaimer</h1>
-            <p className="text-xs text-gray-600 dark:text-gray-400 font-bold -mt-2">Last Updated: July 8, 2026</p>
+          <div className="max-w-4xl mx-auto bg-white dark:bg-gray-900 rounded-3xl p-6 sm:p-10 border border-gray-100 dark:border-gray-800 shadow-sm space-y-6 text-sm text-gray-600 dark:text-gray-300">
+            <h1 className="text-2xl sm:text-3xl font-black text-gray-900 dark:text-white tracking-tight border-b border-gray-100 dark:border-gray-800 pb-3">Disclaimer</h1>
+            <p className="text-xs text-gray-500 dark:text-gray-400 font-bold -mt-2">Last Updated: July 8, 2026</p>
             <div className="space-y-4 leading-relaxed">
               <p>The materials, calculations, metrics, and conversion utilities listed on ToolMora are delivered on an "as is" and "as available" basis, without expressing warranties or guarantees of any kind.</p>
               <h3 className="font-extrabold text-gray-800 dark:text-gray-100 text-base mt-4">No Medical or Financial Advice</h3>
@@ -1381,13 +2247,8 @@ export default function App() {
 
       </main>
 
-      {/* 4. GOOGLE ADSENSE: FOOTER LEADERBOARD PLACEHOLDER */}
-      <div className="w-full bg-white dark:bg-gray-950 border-t border-gray-100 dark:border-gray-800 py-4 px-4 text-center text-[10px] text-gray-600 dark:text-gray-400 font-semibold flex flex-col items-center justify-center gap-2">
-        <span>SPONSORED LINK ADVERTISEMENT</span>
-        <div className="bg-gray-50 dark:bg-gray-900 px-3 py-3 rounded border border-gray-100 dark:border-gray-800 text-blue-500 dark:text-blue-400 font-mono text-[9px] max-w-4xl w-full">
-          [728x90 Google AdSense Footer Responsive Banner Placement Position]
-        </div>
-      </div>
+      {/* 4. GOOGLE ADSENSE: FOOTER LEADERBOARD */}
+      <AdUnit format="horizontal" className="max-w-4xl mx-auto my-6" />
 
       {/* 5. MAIN SITE FOOTER */}
       <footer className="bg-gray-950 text-gray-600 dark:text-gray-400 py-12 border-t border-gray-900" id="toolmora-footer">

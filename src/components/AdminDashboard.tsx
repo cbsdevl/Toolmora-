@@ -59,7 +59,10 @@ export default function AdminDashboard({
       author: newAuthor,
       category: newCategory,
       readTime: `${Math.max(1, Math.ceil(newContent.split(/\s+/).length / 200))} min read`,
-      tags: newTags.split(",").map(t => t.trim()).filter(Boolean)
+      tags: newTags.split(",").map(t => t.trim()).filter(Boolean),
+      coverImage: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1200&q=80",
+      authorAvatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80",
+      authorRole: "Technical Specialist"
     };
 
     setBlogs([post, ...blogs]);

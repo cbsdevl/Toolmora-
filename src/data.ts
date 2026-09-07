@@ -1,4 +1,5 @@
 import { CategoryItem, ToolItem, BlogPost, SEOSettings } from "./types";
+import { RICH_BLOGS } from "./blogsData";
 
 export const CATEGORIES: CategoryItem[] = [
   {
@@ -577,44 +578,7 @@ export const INITIAL_TOOLS: ToolItem[] = [
   }
 ];
 
-export const DEFAULT_BLOGS: BlogPost[] = [
-  {
-    id: "1",
-    title: "Why Client-Side Utility Tools Are the Future of Web Productivity",
-    slug: "client-side-utility-tools-future",
-    content: "When using online tools, privacy and speed are the most important parameters. Historically, converting a PDF or compressing an image required uploading your files to a distant remote server, which was slow, consumed mobile data, and raised massive privacy risks. \n\nToday, modern Web APIs like HTML5 Canvas, Web Cryptography, and local Web Assembly modules let browsers execute complex tasks directly on your laptop or smartphone. This means 100% offline security, zero file retention, and instant execution. At ToolMora, we construct all 20 of our utility tools to operate fully inside your browser tab. Your files never leave your device.",
-    excerpt: "Discover how modern browser technologies allow complex image compression, password generation, and document handling to occur safely client-side.",
-    date: "July 7, 2026",
-    author: "Elena Vance",
-    category: "Developer Tools",
-    readTime: "4 min read",
-    tags: ["Privacy", "Web Development", "Productivity"]
-  },
-  {
-    id: "2",
-    title: "10 Essential Security Practices for Developers in 2026",
-    slug: "essential-security-practices-2026",
-    content: "Security is no longer an afterthought. With a massive rise in automated cyber attacks, developers must build systems that are secure by default. This includes using cryptographically secure randomized generators for keys and passwords, ensuring clean JSON payload validation, escaping URL inputs to avoid injection, and using secure HTTPS boundaries. \n\nOur built-in Password Generator uses the browser's cryptographic window.crypto engine, creating high-entropy passwords that are impossible to predict. Read on to learn how to keep your systems protected against modern threat profiles.",
-    excerpt: "Learn how to secure user credentials, validate inputs, and use secure browser APIs to build robust, modern web projects.",
-    date: "July 5, 2026",
-    author: "Marcus Aurelius",
-    category: "Developer Tools",
-    readTime: "6 min read",
-    tags: ["Security", "Coding", "Systems"]
-  },
-  {
-    id: "3",
-    title: "Understanding Body Mass Index and Healthy Living Standards",
-    slug: "understanding-bmi-healthy-living",
-    content: "Maintaining a balanced lifestyle starts with understanding basic health metrics. The Body Mass Index (BMI) is a simple, internationally-recognized mathematical formula used to screen for weight categories. \n\nWhile BMI does not measure body fat percentage directly, it serves as a helpful baseline for the average adult. In this guide, we break down what each BMI category signifies, how to calculate healthy weight ranges, and how tools like our Age and BMI Calculators can assist in tracking personal wellness targets.",
-    excerpt: "Demystifying body mass index calculations and exploring practical steps to maintain a healthy weight and lifestyle.",
-    date: "June 28, 2026",
-    author: "Dr. Sarah Chen",
-    category: "Student Tools",
-    readTime: "5 min read",
-    tags: ["Health", "Calculators", "Wellness"]
-  }
-];
+export const DEFAULT_BLOGS: BlogPost[] = RICH_BLOGS;
 
 export const DEFAULT_SEO_SETTINGS: SEOSettings = {
   metaTitle: "ToolMora – Free Online Multi-Tools for Everyone",
