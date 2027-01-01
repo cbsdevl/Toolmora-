@@ -478,16 +478,7 @@ export default function App() {
       
       {/* 1. GOOGLE ADSENSE PLACEHOLDER (HEADER BANNER) */}
       <div className="w-full bg-gray-100 dark:bg-gray-900/50 border-b border-gray-200 dark:border-gray-800 text-center py-2.5 px-4 text-[10px] text-gray-600 dark:text-gray-400 font-semibold tracking-wider flex flex-col sm:flex-row justify-center items-center gap-1">
-        <script>
-  atOptions = {
-    'key' : '452b8823e197a0ee2be439afc2a8bff2',
-    'format' : 'iframe',
-    'height' : 600,
-    'width' : 160,
-    'params' : {}
-  };
-</script>
-<script data-cfasync="false" src="https://bauval.org/22/452b8823e197a0ee2be439afc2a8bff2"></script>
+       
       </div>
 
       {/* 2. MAIN HEADER NAVIGATION */}
