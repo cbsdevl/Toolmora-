@@ -2,3 +2,21 @@
 
 @variant dark (&:where(.dark, .dark *));
 
+@media (min-width: 1668px) {
+  .desktop-ad-rail {
+    position: fixed;
+    top: 50%;
+    z-index: 40;
+    width: 180px;
+    transform: translateY(-50%);
+  }
+
+  .desktop-ad-rail-left {
+    left: max(8px, calc((100vw - 1280px) / 2 - 188px));
+  }
+
+  .desktop-ad-rail-right {
+    right: max(8px, calc((100vw - 1280px) / 2 - 188px));
+  }
+}
+

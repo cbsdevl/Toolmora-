@@ -90,6 +90,32 @@ import YoutubeSeo from "./components/tools/youtube/YoutubeSeo";
 import YoutubeThumbnail from "./components/tools/youtube/YoutubeThumbnail";
 import YoutubeAnalytics from "./components/tools/youtube/YoutubeAnalytics";
 
+const SideAdRails: React.FC = () => {
+  const [isWideScreen, setIsWideScreen] = useState(false);
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(min-width: 1668px)");
+    const updateVisibility = () => setIsWideScreen(mediaQuery.matches);
+
+    updateVisibility();
+    mediaQuery.addEventListener("change", updateVisibility);
+    return () => mediaQuery.removeEventListener("change", updateVisibility);
+  }, []);
+
+  if (!isWideScreen) return null;
+
+  return (
+    <>
+      <aside className="desktop-ad-rail desktop-ad-rail-left" aria-label="Left side advertisement">
+        <AdUnit format="160x600" className="!my-0" />
+      </aside>
+      <aside className="desktop-ad-rail desktop-ad-rail-right" aria-label="Right side advertisement">
+        <AdUnit format="160x600" className="!my-0" />
+      </aside>
+    </>
+  );
+};
+
 export default function App() {
   // Global States (with localStorage persistence)
   const [theme, setTheme] = useState<"light" | "dark">(() => {
@@ -636,6 +662,8 @@ export default function App() {
           </div>
         )}
       </header>
+
+      <SideAdRails />
 
       {/* 3. MAIN CONTAINER BODY */}
       <main className="flex-grow max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8" id="toolmora-main-content">
@@ -1452,7 +1480,6 @@ export default function App() {
                 <div className="lg:col-span-1 space-y-6">
                   
                   {/* SIDEBAR AD BLOCK */}
-                  <AdUnit format="160x600" />
                   <SmartLinkAd />
 
                   {/* RELATED TOOLS */}
