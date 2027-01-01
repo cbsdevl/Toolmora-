@@ -50,7 +50,7 @@ import {
 import { CategoryItem, ToolItem, BlogPost, SEOSettings } from "./types";
 import { CATEGORIES, INITIAL_TOOLS, DEFAULT_BLOGS, DEFAULT_SEO_SETTINGS } from "./data";
 import { getToolGuide } from "./toolsContentData";
-import { AdUnit } from "./components/AdUnit";
+import { AdUnit, SmartLinkAd } from "./components/AdUnit";
 
 // Admin Dashboard import
 import AdminDashboard from "./components/AdminDashboard";
@@ -720,7 +720,7 @@ export default function App() {
             </section>
 
             {/* AD BANNER: HEADER RECTANGLE */}
-            <AdUnit format="horizontal" className="max-w-4xl mx-auto" />
+            <AdUnit format="320x50" className="max-w-4xl mx-auto" />
 
             {/* SECTION: FAVORITES (ONLY SHOWN IF ADDED) */}
             {favorites.length > 0 && (
@@ -858,7 +858,7 @@ export default function App() {
             </section>
 
             {/* AD BANNER: BETWEEN CONTENT MIDDLE */}
-            <AdUnit format="rectangle" className="max-w-4xl mx-auto" />
+            <AdUnit format="native" className="max-w-4xl mx-auto" />
 
             {/* SECTION: VISUAL MEDIA & PRIVACY ARCHITECTURE INFOGRAPHIC */}
             <section className="bg-white dark:bg-gray-900 rounded-3xl p-6 sm:p-8 border border-gray-100 dark:border-gray-800 shadow-sm space-y-6">
@@ -1451,8 +1451,9 @@ export default function App() {
                 {/* Right Panel: AdSense & Related Tools */}
                 <div className="lg:col-span-1 space-y-6">
                   
-                  {/* GOOGLE ADSENSE: SIDEBAR BLOCK */}
-                  <AdUnit format="vertical" />
+                  {/* SIDEBAR AD BLOCK */}
+                  <AdUnit format="160x600" />
+                  <SmartLinkAd />
 
                   {/* RELATED TOOLS */}
                   {related.length > 0 && (
@@ -1913,7 +1914,7 @@ export default function App() {
                 </div>
 
                 {/* AD UNIT */}
-                <AdUnit format="horizontal" />
+                <AdUnit format="468x60" />
 
                 {/* READ MORE / NEXT ARTICLES */}
                 <div className="space-y-4">
@@ -2244,8 +2245,8 @@ export default function App() {
 
       </main>
 
-      {/* 4. GOOGLE ADSENSE: FOOTER LEADERBOARD */}
-      <AdUnit format="horizontal" className="max-w-4xl mx-auto my-6" />
+      {/* 4. FOOTER AD BANNER */}
+      <AdUnit format="320x50" className="max-w-4xl mx-auto my-6" />
 
       {/* 5. MAIN SITE FOOTER */}
       <footer className="bg-gray-950 text-gray-600 dark:text-gray-400 py-12 border-t border-gray-900" id="toolmora-footer">
